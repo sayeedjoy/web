@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="580" viewBox="210 208 580 580" role="img" aria-labelledby="title description">
+  <title id="title">Dotted S logo</title>
+  <desc id="description">A white dot-matrix capital S on a near-black rounded square, with transparency outside the square.</desc>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232323"/>
+      <stop offset="1" stop-color="#202020"/>
+    </linearGradient>
+  </defs>
+  <rect x="228" y="226" width="544" height="544" rx="128" fill="url(#tile)" stroke="#555555" stroke-width="8"/>
+  <g transform="translate(500 498) scale(.94) translate(-500 -490)">
+    <g id="unlit-dots" fill="#303030">
+      <circle cx="400" cy="340" r="19.5"/>
+      <circle cx="500" cy="390" r="19.5"/>
+      <circle cx="550" cy="390" r="19.5"/>
+      <circle cx="600" cy="390" r="19.5"/>
+      <circle cx="500" cy="440" r="19.5"/>
+      <circle cx="550" cy="440" r="19.5"/>
+      <circle cx="600" cy="440" r="19.5"/>
+      <circle cx="400" cy="490" r="19.5"/>
+      <circle cx="600" cy="490" r="19.5"/>
+      <circle cx="400" cy="540" r="19.5"/>
+      <circle cx="450" cy="540" r="19.5"/>
+      <circle cx="500" cy="540" r="19.5"/>
+      <circle cx="400" cy="590" r="19.5"/>
+      <circle cx="450" cy="590" r="19.5"/>
+      <circle cx="500" cy="590" r="19.5"/>
+      <circle cx="600" cy="640" r="19.5"/>
+    </g>
+    <g id="s-dots" fill="#ffffff">
+      <circle cx="450" cy="340" r="19.5"/>
+      <circle cx="500" cy="340" r="19.5"/>
+      <circle cx="550" cy="340" r="19.5"/>
+      <circle cx="600" cy="340" r="19.5"/>
+      <circle cx="400" cy="390" r="19.5"/>
+      <circle cx="450" cy="390" r="19.5"/>
+      <circle cx="400" cy="440" r="19.5"/>
+      <circle cx="450" cy="440" r="19.5"/>
+      <circle cx="450" cy="490" r="19.5"/>
+      <circle cx="500" cy="490" r="19.5"/>
+      <circle cx="550" cy="490" r="19.5"/>
+      <circle cx="550" cy="540" r="19.5"/>
+      <circle cx="600" cy="540" r="19.5"/>
+      <circle cx="550" cy="590" r="19.5"/>
+      <circle cx="600" cy="590" r="19.5"/>
+      <circle cx="400" cy="640" r="19.5"/>
+      <circle cx="450" cy="640" r="19.5"/>
+      <circle cx="500" cy="640" r="19.5"/>
+      <circle cx="550" cy="640" r="19.5"/>
+    </g>
+  </g>
+</svg>

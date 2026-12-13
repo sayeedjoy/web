@@ -1,0 +1,895 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/*
+ ---break---
+ */
+@plugin "@tailwindcss/typography";
+/*
+ ---break---
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-link: var(--link);
+  --color-bubble: var(--bubble);
+  --color-bubble-foreground: var(--bubble-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-line: color-mix(in oklab, var(--border) 64%, var(--background));
+  --color-flare-1: var(--flare-1);
+  --color-flare-2: var(--flare-2);
+  --color-flare-3: var(--flare-3);
+  --color-flare-foreground: var(--flare-foreground);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-chip: var(--chip);
+  --color-chip-foreground: var(--chip-foreground);
+  --font-display: var(--font-display);
+  /* Reference-site surfaces: the soft grey pill buttons and the light wash
+       behind the current-company badge. */
+  --color-pill: var(--pill);
+  --color-pill-hover: var(--pill-hover);
+  --color-pill-foreground: var(--pill-foreground);
+  --color-badge: var(--badge);
+  /* The reference site's neutral ramps: bg-1 (base) → bg-4 (most
+     recessed), fg-1 (faintest, decorative only) → fg-4 (strongest). The
+     shadcn tokens below are mapped onto these, so both vocabularies agree. */
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-4: var(--bg-4);
+  --color-fg-1: var(--fg-1);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+}
+
+/* ── Type scale and layout, from the reference site ─────────────────────
+   base (15px) is the reading size; tracking tightens as the size grows.
+   4xl and up keep Tailwind's defaults (display numbers only). */
+@theme {
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
+  --text-2xs--letter-spacing: -0.005em;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-xs--letter-spacing: -0.01em;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-sm--letter-spacing: -0.01em;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5rem;
+  --text-base--letter-spacing: -0.015em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-lg--letter-spacing: -0.02em;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.75rem;
+  --text-xl--letter-spacing: -0.025em;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-2xl--letter-spacing: -0.03em;
+  --text-3xl: 2.5rem;
+  --text-3xl--line-height: 2.75rem;
+  --text-3xl--letter-spacing: -0.035em;
+}
+
+/* One centred column for every page. --measure holds a line of body text
+   near 70 characters; the gutter is the least space beside the column (20px
+   on a phone, 32px on a wide screen). The rhythm sets the space between the
+   header and a page, between sections, and before the footer. */
+@theme static {
+  --measure: 40rem;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --header-inset-top: 1.75rem;
+  --header-height: 4.5rem;
+  --footer-inset-bottom: 2.5rem;
+  --space-page: 4rem;
+  --space-section: 2.5rem;
+  --space-footer: 5rem;
+}
+
+/* Below the column's own width the page gives up the desktop's air, so the
+   first screen holds content, not margin. */
+@media (width < 40rem) {
+  :root {
+    --header-height: 3.75rem;
+    --header-inset-top: 0.75rem;
+    --footer-inset-bottom: 2rem;
+    --space-page: 2.75rem;
+    --space-section: 2.25rem;
+    --space-footer: 4rem;
+  }
+}
+
+/* The page column: --measure wide, centred, never closer to the screen's
+   edge than --gutter (or a notch, in landscape). */
+@utility column {
+  width: min(
+    100% - 2 * max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right)),
+    var(--measure)
+  );
+  margin-inline: auto;
+}
+
+:root {
+  /* Reference ramps (light). */
+  --bg-1: oklch(1 0 0);
+  --bg-2: oklch(0.973 0.001 286.38);
+  --bg-3: oklch(0.955 0.002 247.84);
+  --bg-4: oklch(0.928 0.003 264.54);
+  --fg-1: oklch(0.764 0.004 271.36);
+  --fg-2: oklch(0.543 0.009 278.5);
+  --fg-3: oklch(0.443 0.008 277);
+  --fg-4: oklch(0.21 0.008 274.53);
+  --hairline: var(--bg-3);
+  --hairline-strong: var(--bg-4);
+  --selection: oklch(0 0 0 / 0.1);
+
+  --background: oklch(1 0 0);
+  --foreground: var(--fg-4);
+  --pill: var(--bg-3);
+  --pill-hover: var(--bg-4);
+  --pill-foreground: var(--fg-4);
+  --badge: var(--bg-2);
+  --card: var(--bg-1);
+  --card-foreground: var(--fg-4);
+  --popover: var(--bg-1);
+  --popover-foreground: var(--fg-4);
+  --primary: var(--fg-4);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--bg-2);
+  --secondary-foreground: var(--fg-4);
+  --muted: var(--bg-2);
+  --muted-foreground: var(--fg-2);
+  --accent: var(--bg-3);
+  --accent-foreground: var(--fg-4);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: color-mix(in oklab, var(--link) 70%, var(--background));
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --link: oklch(0.6 0.215 256);
+  /* Warm three-stop ramp behind the headline stat card, plus the always-dark
+       "panel" surface beside it. Both are deliberately theme-stable: those two
+       cards read as printed inserts rather than following the page. */
+  --flare-1: oklch(0.68 0.24 350);
+  --flare-2: oklch(0.76 0.18 45);
+  --flare-3: oklch(0.88 0.15 90);
+  --flare-foreground: oklch(1 0 0);
+  --panel: oklch(0.14 0 0);
+  --panel-foreground: oklch(0.98 0 0);
+  /* Podium metals for the achievement medals, plus graphite for the plain
+       milestone pin. Each is a highlight / body / shade ramp, and like the
+       flare ramp they are theme-stable: a medal is an object, not a surface. */
+  --gold-1: oklch(0.95 0.08 98);
+  --gold-2: oklch(0.83 0.15 88);
+  --gold-3: oklch(0.56 0.12 72);
+  --silver-1: oklch(0.98 0.003 250);
+  --silver-2: oklch(0.83 0.008 250);
+  --silver-3: oklch(0.54 0.014 250);
+  --bronze-1: oklch(0.9 0.07 68);
+  --bronze-2: oklch(0.7 0.12 56);
+  --bronze-3: oklch(0.43 0.09 46);
+  --graphite-1: oklch(0.58 0.008 260);
+  --graphite-2: oklch(0.31 0.008 260);
+  --graphite-3: oklch(0.16 0.006 260);
+  /* Inline bio chips: a wash of the accent, dark enough text to stay
+       readable on it. Mixed from --link so the two never drift apart. */
+  --chip: color-mix(in oklab, var(--link) 13%, var(--background));
+  --chip-foreground: color-mix(in oklab, var(--link) 78%, var(--foreground));
+  --bubble: oklch(0.58 0.2 256);
+  --bubble-foreground: oklch(1 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  /* Reference ramps (dark). The page sits a step below bg-1, so a card on
+     it reads as raised without a shadow. */
+  --bg-1: oklch(0.197 0.004 286.03);
+  --bg-2: oklch(0.228 0.006 285.93);
+  --bg-3: oklch(0.257 0.006 286);
+  --bg-4: oklch(0.299 0.007 285.96);
+  --fg-1: oklch(0.54 0.008 286.14);
+  --fg-2: oklch(0.655 0.009 286.15);
+  --fg-3: oklch(0.787 0.007 286.24);
+  --fg-4: oklch(0.946 0.001 286.37);
+  --selection: oklch(1 0 0 / 0.16);
+
+  --background: oklch(0.174 0.004 285.97);
+  --foreground: var(--fg-4);
+  --pill: var(--bg-3);
+  --pill-hover: var(--bg-4);
+  --pill-foreground: var(--fg-4);
+  --badge: var(--bg-2);
+  --card: var(--bg-1);
+  --card-foreground: var(--fg-4);
+  --popover: var(--bg-1);
+  --popover-foreground: var(--fg-4);
+  --primary: var(--fg-4);
+  --primary-foreground: var(--background);
+  --secondary: var(--bg-2);
+  --secondary-foreground: var(--fg-4);
+  --muted: var(--bg-2);
+  --muted-foreground: var(--fg-2);
+  --accent: var(--bg-3);
+  --accent-foreground: var(--fg-4);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: color-mix(in oklab, var(--link) 70%, var(--background));
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --link: oklch(0.72 0.17 256);
+  --flare-1: oklch(0.62 0.22 350);
+  --flare-2: oklch(0.7 0.17 45);
+  --flare-3: oklch(0.82 0.14 90);
+  --flare-foreground: oklch(1 0 0);
+  --panel: oklch(0.1 0 0);
+  --panel-foreground: oklch(0.98 0 0);
+  --chip: color-mix(in oklab, var(--link) 16%, var(--background));
+  --chip-foreground: color-mix(in oklab, var(--link) 70%, var(--foreground));
+  --bubble: oklch(0.62 0.2 256);
+  --bubble-foreground: oklch(1 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Body copy is fg-3 at the 15px reading size; headings and emphasis step
+     up to fg-4 (the reference's base). */
+  body {
+    @apply bg-background text-base text-fg-3;
+    min-height: 100dvh;
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  b {
+    color: var(--fg-4);
+  }
+  ::selection {
+    background-color: var(--selection);
+  }
+  html {
+    @apply font-sans;
+    background-color: var(--background);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Reserve the scrollbar's space so the centred column never shifts when a
+       page grows past the viewport. */
+    scrollbar-gutter: stable;
+    /* Full-bleed sections (the photo gallery) are 100vw inside the 540px
+       column; clip — not hidden — keeps that from adding a page scrollbar
+       without turning <html> into a scroll container and breaking sticky. */
+    overflow-x: clip;
+  }
+}
+
+/*
+ * rehype-pretty-code dual-theme support. Shiki emits both light and dark colors
+ * as CSS variables on each token; we select which to apply based on the .dark
+ * class. `keepBackground: false` means the code-block background comes from our
+ * own theme token (see the `pre` styles in components/mdx.tsx).
+ */
+@layer base {
+  code[data-theme],
+  code[data-theme] span {
+    color: var(--shiki-light);
+  }
+
+  .dark code[data-theme],
+  .dark code[data-theme] span {
+    color: var(--shiki-dark);
+  }
+
+  /* Per-line wrappers for diff/highlight features. */
+  [data-rehype-pretty-code-figure] code {
+    display: grid;
+  }
+
+  [data-rehype-pretty-code-figure] [data-line] {
+    padding: 0 0.25rem;
+    border-left: 2px solid transparent;
+  }
+}
+/*
+ ---break---
+ */
+@utility screen-line-top {
+  @apply relative before:absolute before:top-0 before:left-[-100vw] before:-z-1 before:h-px before:w-[200vw] before:bg-line;
+}
+/*
+ ---break---
+ */
+@utility screen-line-bottom {
+  @apply relative after:absolute after:bottom-0 after:left-[-100vw] after:-z-1 after:h-px after:w-[200vw] after:bg-line;
+}
+/*
+ ---break---
+ */
+@custom-variant retina {
+  /*
+ ---break---
+ */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2x) {
+    /*
+ ---break---
+ */
+    @slot;
+  }
+}
+/*
+ ---break---
+ */
+@utility link {
+  @apply decoration-1 underline-offset-3 hover:underline;
+}
+/*
+ ---break---
+ */
+@utility link-underline {
+  @apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current;
+}
+/*
+ ---break---
+ */
+@utility prose-ncdai {
+  @apply prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-pretty md:prose-headings:text-balance;
+  @apply prose-a:font-normal prose-a:wrap-break-word prose-a:text-foreground prose-a:link-underline;
+  @apply prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-1 prose-code:py-px prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none retina:prose-code:border-[0.5px];
+  @apply prose-strong:font-medium;
+  @apply prose-blockquote:border-l prose-blockquote:font-normal prose-blockquote:text-muted-foreground prose-blockquote:not-italic prose-blockquote:[&_p:first-of-type]:before:content-none prose-blockquote:[&_p:last-of-type]:after:content-none;
+}
+/*
+ ---break---
+ */
+/* Scrollable without a visible bar (the contribution calendar on mobile). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/*
+ ---break---
+ */
+/* One orchestrated page-load: each home block fades up out of a soft blur, in
+   order. Set `--enter-delay` inline per block. Reduced motion skips it. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* The contribution graph's "click me" hint: a gentle float. */
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* The navbar theme toggle's icon swap (theme-toggle.tsx): the new sun or moon
+   spins in from a quarter turn. */
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    rotate: -45deg;
+    scale: 0.7;
+  }
+}
+
+@utility animate-theme-icon {
+  animation: theme-icon-in 0.2s ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-enter {
+  animation: enter-up 0.45s ease-out both;
+  animation-delay: var(--enter-delay, 0s);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* The rest of the page arrives the same way, one block after another: every
+   direct child of a page's <main> (sections, list, article, footer) fades up
+   60ms behind the one before it, on every route, without each page wiring
+   its own delays. `--arrive-offset` holds the whole run back, so the home
+   page's blocks start as its hero finishes (the hero, #about, staggers its
+   own photo and paragraphs with `animate-enter`, so it sits this out).
+   `backwards`, not `both`: the first frame holds through the delay so
+   nothing flashes in early, and once played nothing is left filled, so a
+   section keeps no transform or stacking context and its viewport-fixed
+   hover previews and raised bio cards behave as if it never moved. */
+@layer components {
+  main > * {
+    animation: enter-up 0.45s ease-out backwards;
+    animation-delay: calc(
+      var(--arrive-offset, 0s) + var(--arrive-index, 0) * 60ms
+    );
+  }
+  main > :nth-child(2) {
+    --arrive-index: 1;
+  }
+  main > :nth-child(3) {
+    --arrive-index: 2;
+  }
+  main > :nth-child(4) {
+    --arrive-index: 3;
+  }
+  main > :nth-child(5) {
+    --arrive-index: 4;
+  }
+  main > :nth-child(6) {
+    --arrive-index: 5;
+  }
+  main > :nth-child(7) {
+    --arrive-index: 6;
+  }
+  main > :nth-child(8) {
+    --arrive-index: 7;
+  }
+  main > :nth-child(9) {
+    --arrive-index: 8;
+  }
+  main > :nth-child(10) {
+    --arrive-index: 9;
+  }
+  main > :nth-child(n + 11) {
+    --arrive-index: 10;
+  }
+  main > #about {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    main > * {
+      animation: none;
+    }
+  }
+}
+
+/* ── Home rows (components/projects.tsx), ported from the reference site ── */
+:root {
+  /* The emphasized curve the row arrow and hover surface move on. */
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --hover-fill: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --hairline: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --raised-shadow:
+    inset 0 0 0 1px var(--hairline), 0 1px 2px oklch(0 0 0 / 0.04),
+    0 6px 16px -4px oklch(0 0 0 / 0.06);
+}
+.dark {
+  --hover-fill: color-mix(in oklab, var(--foreground) 8%, var(--background));
+  --raised-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+@layer components {
+  /* The one hover surface of a HoverHighlight list. It slides on the
+     emphasized curve (its glide stretches with distance, see
+     hover-highlight.tsx) and fades on its own clock. */
+  .highlight-surface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 14px;
+    background-color: var(--hover-fill);
+    transition:
+      translate var(--glide, 200ms) var(--ease-emphasized),
+      width var(--glide, 200ms) var(--ease-emphasized),
+      height var(--glide, 200ms) var(--ease-emphasized),
+      border-radius var(--glide, 200ms) var(--ease-emphasized),
+      opacity 240ms cubic-bezier(0.25, 0.1, 0.25, 1);
+    will-change: translate;
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity 240ms ease-out;
+    }
+  }
+
+  /* A row's name link stretches over the whole row, so the row is one
+     target; keyboard focus rings the row, not just the name. */
+  .row-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .row-link:focus-visible {
+    outline: none;
+  }
+  .row:has(.row-link:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 0;
+  }
+  [data-highlight-item]:has(.row-link) {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Dots from a name to its year, sitting on the text's baseline. */
+  .leader {
+    flex: 1 1 0;
+    min-width: 1.5rem;
+    height: 1px;
+    align-self: baseline;
+    translate: 0 -0.3em;
+    background-image: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--foreground) 29%, transparent) 0.5px,
+      transparent 0.75px
+    );
+    background-size: 4px 1px;
+    background-repeat: repeat-x;
+    background-position: left center;
+    opacity: 0.8;
+  }
+  /* At rest the dots keep room for the arrow a highlighted row opens at its
+     end (14px plus the gap it gives back), so hovering never re-flows a
+     row; the two trade that room on the same clock. */
+  .row .leader {
+    transition: min-width 200ms var(--ease-emphasized);
+  }
+  .row:not([data-highlighted]) .leader {
+    min-width: calc(1.5rem + 1.375rem);
+  }
+  @media (hover: none) {
+    .row:not([data-highlighted]) .leader {
+      min-width: 1.5rem;
+    }
+  }
+  @media (width < 40rem) {
+    .row:not([data-highlighted]) .leader {
+      min-width: 1rem;
+    }
+  }
+
+  /* The card that follows the pointer over the project rows
+     (pointer-preview.tsx). Fixed to the viewport and moved by `translate`
+     from script; it grows in from 96% out of a faint blur and goes the
+     same way, and its screenshots crossfade between rows. */
+  .pointer-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 18rem;
+    padding: 0.375rem;
+    overflow: hidden;
+    border-radius: 1.125rem;
+    background: var(--popover);
+    box-shadow: var(--raised-shadow);
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.96;
+    filter: blur(2px);
+    transform-origin: left center;
+    transition:
+      opacity 200ms var(--ease-out-soft),
+      scale 200ms var(--ease-out-soft),
+      filter 200ms var(--ease-out-soft);
+  }
+  /* The edge sits above the screenshot, or the inset ring would paint
+     under the frame's fill and vanish. */
+  .pointer-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    pointer-events: none;
+  }
+  .pointer-preview[data-open] {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+  .pointer-preview-frame {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--muted);
+  }
+  .pointer-preview-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out-soft);
+  }
+  .pointer-preview-caption {
+    position: relative;
+  }
+  /* Only the shown caption takes space; the rest lie over it, hidden, and
+     swap in the frame the row changes, so two never show at once. */
+  .pointer-preview-caption > div {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 0.625rem 0.5rem 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    opacity: 0;
+  }
+  .pointer-preview-frame img[data-shown],
+  .pointer-preview-caption > div[data-shown] {
+    opacity: 1;
+  }
+  .pointer-preview-caption > div[data-shown] {
+    position: relative;
+  }
+}
+
+/* ── Bio (components/intro.tsx), ported from the reference site ───────── */
+:root {
+  /* The place card's dotted globe (site/globe.tsx). */
+  --globe-card: var(--muted);
+  --globe-land: oklch(0.55 0.009 278);
+  --globe-sea: oklch(0.87 0.003 264);
+  --globe-pin: var(--link);
+}
+.dark {
+  --globe-land: oklch(0.66 0.009 286);
+  --globe-sea: oklch(0.36 0.007 286);
+}
+
+@layer components {
+  /* A name in the bio: ink a step brighter than the text, no underline;
+     pointing at it eases it back to 72%. */
+  .intro-link {
+    transition: opacity 200ms var(--ease-out-soft);
+  }
+  .intro-link:active {
+    opacity: 0.72;
+    transition-duration: 0s;
+  }
+  .intro-link-arrow {
+    display: inline-block;
+    margin-left: 0.125em;
+    font-size: 0.85em;
+    color: var(--muted-foreground);
+    transition:
+      transform 200ms var(--ease-out-soft),
+      color 120ms var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .intro-link:hover {
+      opacity: 0.72;
+    }
+    .intro-link:hover .intro-link-arrow {
+      color: currentColor;
+      transform: translate(1.5px, -1.5px);
+    }
+  }
+
+  /* A card that rises under a bio link or place on hover or keyboard
+     focus: after a short pause, out of a faint blur from its top-left
+     corner, and it closes at once. Its top padding bridges the gap, so the
+     pointer can travel onto it. */
+  .preview {
+    position: relative;
+  }
+  /* Each bio paragraph fades in on its own (`animate-enter`), and a filled
+     animation leaves it a stacking context, so a card could never rise
+     above the paragraphs after its own. The paragraph holding an open card
+     steps up instead. */
+  .intro > p:has(.preview:hover, .preview:focus-within, .preview[data-open]) {
+    position: relative;
+    z-index: 40;
+  }
+  .preview-card {
+    position: absolute;
+    top: 100%;
+    /* --preview-shift slides it back inside the viewport (place-card.tsx). */
+    left: calc(-0.5rem + var(--preview-shift, 0px));
+    z-index: 30;
+    display: block;
+    padding-top: 0.5rem;
+    opacity: 0;
+    translate: 0 4px;
+    scale: 0.98;
+    filter: blur(2px);
+    transform-origin: top left;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 120ms var(--ease-out-soft),
+      translate 120ms var(--ease-out-soft),
+      scale 120ms var(--ease-out-soft),
+      filter 120ms var(--ease-out-soft),
+      visibility 0s linear 120ms;
+  }
+  .preview:focus-within .preview-card,
+  .preview[data-open] .preview-card {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    filter: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 200ms var(--ease-out-soft),
+      translate 200ms var(--ease-out-soft),
+      scale 200ms var(--ease-out-soft),
+      filter 200ms var(--ease-out-soft),
+      visibility 0s;
+  }
+  @media (hover: hover) {
+    .preview:hover .preview-card {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      filter: none;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity 200ms var(--ease-out-soft) 180ms,
+        translate 200ms var(--ease-out-soft) 180ms,
+        scale 200ms var(--ease-out-soft) 180ms,
+        filter 200ms var(--ease-out-soft) 180ms,
+        visibility 0s linear 180ms;
+    }
+  }
+  /* The card itself: the project rows' floating card, in the same corners
+     (18px outside, 12px on the picture, concentric across the 6px inset). */
+  .preview-surface {
+    display: block;
+    width: 18rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.375rem;
+    border-radius: 1.125rem;
+    background: var(--popover);
+    box-shadow: var(--raised-shadow);
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+    font-weight: 400;
+    white-space: normal;
+    color: var(--muted-foreground);
+  }
+
+  /* Only the screenshot is a link: under the pointer it dims a touch and
+     the link-out arrow rises into its centre on a small glass disc. */
+  .preview-still {
+    outline: 1px solid var(--hairline);
+    outline-offset: -1px;
+    transition: filter 200ms var(--ease-out-soft);
+  }
+  .preview-open {
+    opacity: 0;
+    scale: 0.85;
+    filter: blur(2px);
+    transition:
+      opacity 200ms var(--ease-out-soft),
+      scale 200ms var(--ease-out-soft),
+      filter 200ms var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .preview-link:hover .preview-still {
+      filter: brightness(0.94);
+    }
+    .preview-link:hover .preview-open {
+      opacity: 1;
+      scale: 1;
+      filter: none;
+    }
+  }
+
+  /* A place reads as text with a dotted underline that firms up while its
+     card is open. */
+  .place-name {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    cursor: default;
+    transition: text-decoration-color 200ms var(--ease-out-soft);
+  }
+  .place:hover .place-name,
+  .place[data-open] .place-name {
+    text-decoration-color: color-mix(in oklab, var(--foreground) 70%, transparent);
+  }
+  /* The globe moves under the pointer: drag it, scroll to zoom. */
+  .globe {
+    cursor: grab;
+    touch-action: none;
+  }
+  .globe[data-dragging] {
+    cursor: grabbing;
+  }
+}

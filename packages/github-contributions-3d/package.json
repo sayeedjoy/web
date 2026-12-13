@@ -1,0 +1,60 @@
+{
+  "name": "github-contributions-3d",
+  "version": "0.1.0",
+  "description": "Interactive 3D GitHub contribution graph built in pure 2D Canvas — zero WebGL/Three.js, theme-aware shading, plinth, hover pop, and tactile audio.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Sayeed Joy",
+    "url": "https://sayeedjoy.com"
+  },
+  "homepage": "https://sayeedjoy.com/components/github-contributions-3d",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sayeedjoy/devfolio.git",
+    "directory": "packages/github-contributions-3d"
+  },
+  "keywords": [
+    "github",
+    "contributions",
+    "contribution-graph",
+    "heatmap",
+    "3d",
+    "isometric",
+    "canvas",
+    "react",
+    "nextjs",
+    "shadcn",
+    "portfolio"
+  ],
+  "sideEffects": ["**/*.css"],
+  "files": ["dist", "README.md", "LICENSE"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-css.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "motion": ">=11.0.0 || >=12.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "motion": "^12.43.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^5.9.3"
+  }
+}

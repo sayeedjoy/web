@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="LinkArena">
+  <title>LinkArena</title>
+  <defs>
+    <linearGradient id="t" x1="10" y1="0" x2="90" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#1733A8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50" cy="8" r="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FC1FF" stop-opacity="0.75"/><stop offset="1" stop-color="#8FC1FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g" x1="0" y1="22" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.98"/><stop offset="1" stop-color="#DCE8FF" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="31" y1="22" x2="69" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="s" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5"/>
+      <feOffset dy="4" result="b"/>
+      <feFlood flood-color="#0A1F73" flood-opacity="0.45"/>
+      <feComposite in2="b" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="23" fill="url(#t)"/>
+  <rect x="0" y="0" width="100" height="100" rx="23" fill="url(#glow)"/>
+  <g filter="url(#s)"><path d="M38 22H62A7 7 0 0 1 69 29V80L50 67L31 80V29A7 7 0 0 1 38 22Z" fill="url(#g)" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/></g>
+  <path d="M38 22H62A7 7 0 0 1 69 29V80L50 67L31 80V29A7 7 0 0 1 38 22Z" fill="none" stroke="url(#edge)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M38 27.5H52" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+</svg>

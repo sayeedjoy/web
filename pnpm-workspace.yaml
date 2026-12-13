@@ -1,0 +1,25 @@
+packages:
+  - "packages/*"
+
+# Flat node_modules instead of pnpm's symlinked store. The AWS Amplify Next.js
+# adapter copies Next's serverExternalPackages (shiki, @swc/helpers) into the
+# compute bundle and can't package a directory symlink into .pnpm/, so the
+# default isolated layout fails the build in onBuildComplete.
+nodeLinker: hoisted
+
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
+  msw: false
+
+minimumReleaseAgeExclude:
+  - next@16.5.1
+  - "@next/env@16.5.1"
+  - "@next/swc-darwin-arm64@16.5.1"
+  - "@next/swc-darwin-x64@16.5.1"
+  - "@next/swc-linux-arm64-gnu@16.5.1"
+  - "@next/swc-linux-arm64-musl@16.5.1"
+  - "@next/swc-linux-x64-gnu@16.5.1"
+  - "@next/swc-linux-x64-musl@16.5.1"
+  - "@next/swc-win32-arm64-msvc@16.5.1"
+  - "@next/swc-win32-x64-msvc@16.5.1"

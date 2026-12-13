@@ -1,0 +1,345 @@
+/* Self-contained stylesheet for github-contributions-3d.
+   Inherits host shadcn/Tailwind tokens (--background, --foreground, --muted-foreground,
+   --ring, --font-mono) when present, and falls back to clean light/dark defaults. */
+
+.gc3d-scope {
+  --gc3d-bg: var(--background, #ffffff);
+  --gc3d-fg: var(--foreground, #171717);
+  --gc3d-muted: var(--muted-foreground, #737373);
+  --gc3d-ring: var(--ring, #3b82f6);
+  --gc3d-font-mono: var(
+    --font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    monospace
+  );
+
+  --gc3d-level-0: #e5e5e5;
+  --gc3d-level-1: #d4d4d4;
+  --gc3d-level-2: #a3a3a3;
+  --gc3d-level-3: #737373;
+  --gc3d-level-4: #171717;
+}
+
+.gc3d-scope[data-gc3d-theme="github"] {
+  --gc3d-level-0: #ebedf0;
+  --gc3d-level-1: #9be9a8;
+  --gc3d-level-2: #40c463;
+  --gc3d-level-3: #30a14e;
+  --gc3d-level-4: #216e39;
+}
+
+.gc3d-scope[data-gc3d-theme="custom"] {
+  --gc3d-level-0: var(--gc3d-custom-light-0, #e5e5e5);
+  --gc3d-level-1: var(--gc3d-custom-light-1, #d4d4d4);
+  --gc3d-level-2: var(--gc3d-custom-light-2, #a3a3a3);
+  --gc3d-level-3: var(--gc3d-custom-light-3, #737373);
+  --gc3d-level-4: var(--gc3d-custom-light-4, #171717);
+}
+
+.dark .gc3d-scope,
+[data-theme="dark"] .gc3d-scope {
+  --gc3d-bg: var(--background, #0a0a0a);
+  --gc3d-fg: var(--foreground, #f5f5f5);
+  --gc3d-muted: var(--muted-foreground, #a3a3a3);
+
+  --gc3d-level-0: #171717;
+  --gc3d-level-1: #404040;
+  --gc3d-level-2: #737373;
+  --gc3d-level-3: #a3a3a3;
+  --gc3d-level-4: #ffffff;
+}
+
+.dark .gc3d-scope[data-gc3d-theme="github"],
+[data-theme="dark"] .gc3d-scope[data-gc3d-theme="github"] {
+  --gc3d-level-0: #161b22;
+  --gc3d-level-1: #0e4429;
+  --gc3d-level-2: #006d32;
+  --gc3d-level-3: #26a641;
+  --gc3d-level-4: #39d353;
+}
+
+.dark .gc3d-scope[data-gc3d-theme="custom"],
+[data-theme="dark"] .gc3d-scope[data-gc3d-theme="custom"] {
+  --gc3d-level-0: var(--gc3d-custom-dark-0, #171717);
+  --gc3d-level-1: var(--gc3d-custom-dark-1, #404040);
+  --gc3d-level-2: var(--gc3d-custom-dark-2, #737373);
+  --gc3d-level-3: var(--gc3d-custom-dark-3, #a3a3a3);
+  --gc3d-level-4: var(--gc3d-custom-dark-4, #ffffff);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not([data-theme="light"]) .gc3d-scope {
+    --gc3d-bg: var(--background, #0a0a0a);
+    --gc3d-fg: var(--foreground, #f5f5f5);
+    --gc3d-muted: var(--muted-foreground, #a3a3a3);
+
+    --gc3d-level-0: #171717;
+    --gc3d-level-1: #404040;
+    --gc3d-level-2: #737373;
+    --gc3d-level-3: #a3a3a3;
+    --gc3d-level-4: #ffffff;
+  }
+
+  :root:not(.light):not([data-theme="light"])
+    .gc3d-scope[data-gc3d-theme="github"] {
+    --gc3d-level-0: #161b22;
+    --gc3d-level-1: #0e4429;
+    --gc3d-level-2: #006d32;
+    --gc3d-level-3: #26a641;
+    --gc3d-level-4: #39d353;
+  }
+
+  :root:not(.light):not([data-theme="light"])
+    .gc3d-scope[data-gc3d-theme="custom"] {
+    --gc3d-level-0: var(--gc3d-custom-dark-0, #171717);
+    --gc3d-level-1: var(--gc3d-custom-dark-1, #404040);
+    --gc3d-level-2: var(--gc3d-custom-dark-2, #737373);
+    --gc3d-level-3: var(--gc3d-custom-dark-3, #a3a3a3);
+    --gc3d-level-4: var(--gc3d-custom-dark-4, #ffffff);
+  }
+}
+
+.gc3d-level-0 {
+  background-color: var(--gc3d-level-0);
+}
+.gc3d-level-1 {
+  background-color: var(--gc3d-level-1);
+}
+.gc3d-level-2 {
+  background-color: var(--gc3d-level-2);
+}
+.gc3d-level-3 {
+  background-color: var(--gc3d-level-3);
+}
+.gc3d-level-4 {
+  background-color: var(--gc3d-level-4);
+}
+.gc3d-probe-bg {
+  background-color: var(--gc3d-bg);
+}
+.gc3d-probe-muted {
+  background-color: var(--gc3d-muted);
+}
+
+@keyframes gc3d-hint-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.gc3d-root {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.gc3d-hint {
+  position: absolute;
+  top: 24px;
+  left: 100%;
+  z-index: 10;
+  margin-left: 12px;
+  display: none;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--gc3d-muted);
+  cursor: pointer;
+  transition: color 150ms ease;
+  animation: gc3d-hint-bob 2.4s ease-in-out infinite;
+}
+
+.gc3d-hint:hover {
+  color: var(--gc3d-fg);
+}
+
+@media (min-width: 1024px) {
+  .gc3d-hint {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc3d-hint {
+    animation: none;
+  }
+}
+
+.gc3d-hint-text {
+  transform: rotate(6deg);
+  font-family: var(--gc3d-font-mono);
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.gc3d-hint-line {
+  display: block;
+}
+
+.gc3d-hint-arrow {
+  margin-top: -8px;
+  width: 24px;
+  height: 24px;
+  transform: scaleX(-1) rotate(60deg);
+}
+
+.gc3d-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.gc3d-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.gc3d-trigger {
+  min-width: max-content;
+  cursor: pointer;
+  border-radius: 2px;
+  outline: none;
+}
+
+.gc3d-trigger:focus-visible {
+  outline: 2px solid var(--gc3d-ring);
+  outline-offset: 4px;
+}
+
+.gc3d-months {
+  position: relative;
+  margin-bottom: 10px;
+  height: 15px;
+}
+
+.gc3d-month-label {
+  position: absolute;
+  top: 0;
+  font-family: var(--gc3d-font-mono);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--gc3d-muted);
+}
+
+.gc3d-cells {
+  display: flex;
+  width: max-content;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gc3d-invisible {
+  visibility: hidden;
+}
+
+.gc3d-row {
+  display: flex;
+  gap: 4px;
+}
+
+.gc3d-cell {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.gc3d-cell-empty {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.gc3d-footer {
+  margin: 9px 0 0;
+  font-family: var(--gc3d-font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gc3d-muted);
+}
+
+.gc3d-fallback {
+  height: 156px;
+  width: 100%;
+}
+
+.gc3d-error {
+  display: flex;
+  min-height: 156px;
+  width: 100%;
+  align-items: center;
+  font-family: var(--gc3d-font-mono);
+  font-size: 11px;
+  color: var(--gc3d-muted);
+}
+
+.gc3d-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  user-select: none;
+}
+
+.gc3d-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--gc3d-bg);
+}
+
+.gc3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--gc3d-font-mono);
+}
+
+.gc3d-tip {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 6px;
+  background-color: var(--gc3d-fg);
+  padding: 4px 8px;
+  font-family: var(--gc3d-font-mono);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--gc3d-bg);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.gc3d-caption {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 96px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--gc3d-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gc3d-muted);
+}
+
+.gc3d-caption-sub {
+  margin-top: 4px;
+  display: block;
+  opacity: 0.6;
+}

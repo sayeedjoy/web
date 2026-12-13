@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sayeedjoy",
+  "homepage": "https://sayeedjoy.com",
+  "items": [
+    {
+      "name": "github-contributions-3d",
+      "type": "registry:component",
+      "title": "GitHub Contributions 3D",
+      "description": "Interactive GitHub contribution graph that lifts off the page into a shaded isometric 3D plinth on click — pure 2D Canvas, zero WebGL, theme-aware, hover pop, pointer sway, and CC0 Web Audio feedback.",
+      "author": "Sayeed Joy <https://sayeedjoy.com>",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/registry/github-contributions-3d/contribution-strip.tsx",
+          "type": "registry:component",
+          "target": "components/github-contributions-3d/contribution-strip.tsx"
+        },
+        {
+          "path": "src/registry/github-contributions-3d/contribution-3d.tsx",
+          "type": "registry:component",
+          "target": "components/github-contributions-3d/contribution-3d.tsx"
+        },
+        {
+          "path": "packages/github-contributions-3d/src/scene.ts",
+          "type": "registry:lib",
+          "target": "lib/github-contributions-3d/scene.ts"
+        },
+        {
+          "path": "packages/github-contributions-3d/src/calendar.ts",
+          "type": "registry:lib",
+          "target": "lib/github-contributions-3d/calendar.ts"
+        },
+        {
+          "path": "packages/github-contributions-3d/src/sounds.ts",
+          "type": "registry:lib",
+          "target": "lib/github-contributions-3d/sounds.ts"
+        },
+        {
+          "path": "packages/github-contributions-3d/src/types.ts",
+          "type": "registry:lib",
+          "target": "lib/github-contributions-3d/types.ts"
+        }
+      ],
+      "css": {
+        "@keyframes hint-bob": {
+          "0%, 100%": {
+            "transform": "translateY(0)"
+          },
+          "50%": {
+            "transform": "translateY(-3px)"
+          }
+        }
+      },
+      "docs": "Import { ContributionStrip } from '@/components/github-contributions-3d/contribution-strip' and pass either `username=\"octocat\"` or `data={contributions}`."
+    }
+  ]
+}
